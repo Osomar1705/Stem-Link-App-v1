@@ -12,6 +12,7 @@ import java.security.Principal;
 import java.util.List;
 
 @RestController
+@RequestMapping("/api/v1/mentors")
 public class AvailabilityBlockController {
 
     private final AvailabilityBlockService availabilityBlockService;
@@ -20,13 +21,13 @@ public class AvailabilityBlockController {
         this.availabilityBlockService = availabilityBlockService;
     }
 
-    @GetMapping("/api/mentors/{id}/availability")
+    @GetMapping("/{id}/availability")
     public ResponseEntity<List<AvailabilityBlockDTO>> getAvailability(@PathVariable Long id) {
         return ResponseEntity.ok(availabilityBlockService.getBlocksByMentor(id));
     }
 
     @Secured("ROLE_MENTOR")
-    @PostMapping("/api/mentors/me/availability")
+    @PostMapping("/me/availability")
     public ResponseEntity<AvailabilityBlockDTO> createBlock(
             @Valid @RequestBody AvailabilityBlockDTO dto,
             Principal principal) {
@@ -35,7 +36,7 @@ public class AvailabilityBlockController {
     }
 
     @Secured("ROLE_MENTOR")
-    @DeleteMapping("/api/mentors/me/availability/{id}")
+    @DeleteMapping("/me/availability/{id}")
     public ResponseEntity<Void> deleteBlock(@PathVariable Long id, Principal principal) {
         availabilityBlockService.deleteBlock(principal.getName(), id);
         return ResponseEntity.noContent().build();
