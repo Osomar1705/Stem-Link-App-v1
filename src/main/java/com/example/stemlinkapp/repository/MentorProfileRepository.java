@@ -14,10 +14,18 @@ public interface MentorProfileRepository extends JpaRepository<MentorProfile, Lo
 
     Optional<MentorProfile> findByUserEmail(String email);
 
+    default List<MentorProfile> findBySkills(List<String> skillNames) {
+        List<String> normalizedSkillNames = skillNames.stream()
+                .map(String::toLowerCase)
+                .toList();
+
+        return findByNormalizedSkills(normalizedSkillNames);
+    }
+
     @Query("""
-        SELECT DISTINCT m FROM MentorProfile m 
-        JOIN m.skills s 
+        SELECT DISTINCT m FROM MentorProfile m
+        JOIN m.skills s
         WHERE LOWER(s.name) IN :skillNames
     """)
-    List<MentorProfile> findBySkills(@Param("skillNames") List<String> skillNames);
+    List<MentorProfile> findByNormalizedSkills(@Param("skillNames") List<String> skillNames);
 }
