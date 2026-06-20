@@ -22,7 +22,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-class BookingCleanupServiceTest {
+class BookingCleanupServiceUnitTest {
     @Mock private BookingRepository bookingRepository;
     @Mock private NotificationRepository notificationRepository;
     @Mock private EmailService emailService;

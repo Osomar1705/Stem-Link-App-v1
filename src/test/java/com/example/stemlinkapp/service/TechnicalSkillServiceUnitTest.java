@@ -18,7 +18,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-class TechnicalSkillServiceTest {
+class TechnicalSkillServiceUnitTest {
 
     @Mock private TechnicalSkillRepository technicalSkillRepository;
     @Mock private ModelMapper modelMapper;

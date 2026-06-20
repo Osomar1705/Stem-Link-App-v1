@@ -15,7 +15,7 @@ import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-class MentorshipSessionRepositoryTest extends AbstractIntegrationTest {
+class MentorshipSessionRepositoryIntegrationTest extends AbstractIntegrationTest {
 
     @Autowired
     private MentorshipSessionRepository mentorshipSessionRepository;

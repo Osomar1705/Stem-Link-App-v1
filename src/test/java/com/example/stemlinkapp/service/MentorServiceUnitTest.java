@@ -25,7 +25,7 @@ import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-class MentorServiceTest {
+class MentorServiceUnitTest {
 
     @Mock private MentorProfileRepository mentorProfileRepository;
     @Mock private TechnicalSkillRepository technicalSkillRepository;
