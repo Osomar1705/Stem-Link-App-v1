@@ -10,7 +10,7 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-class TechnicalSkillRepositoryTest extends AbstractIntegrationTest {
+class TechnicalSkillRepositoryIntegrationTest extends AbstractIntegrationTest {
 
     @Autowired
     private TechnicalSkillRepository technicalSkillRepository;

@@ -24,7 +24,7 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-class NotificationServiceTest {
+class NotificationServiceUnitTest {
 
     @Mock private NotificationRepository notificationRepository;
     @Mock private ModelMapper modelMapper;

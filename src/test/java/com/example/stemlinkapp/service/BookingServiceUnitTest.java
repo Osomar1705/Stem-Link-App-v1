@@ -29,7 +29,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-class BookingServiceTest {
+class BookingServiceUnitTest {
 
     @Mock private BookingRepository bookingRepository;
     @Mock private AvailabilityBlockRepository availabilityBlockRepository;
